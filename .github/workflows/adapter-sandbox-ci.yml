@@ -1,0 +1,28 @@
+name: Adapter sandbox CI
+
+on:
+  pull_request:
+    paths:
+      - adapters/**
+      - scripts/adapter-conformance.sh
+      - .github/workflows/adapter-sandbox-ci.yml
+
+permissions:
+  contents: read
+
+jobs:
+  nuclei-conformance:
+    name: Nuclei authorization conformance
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Build adapter image
+        if: ${{ hashFiles('adapters/nuclei/Dockerfile', 'adapters/nuclei/conformance.yml') != '' }}
+        run: docker build --tag anthropocene-nuclei:ci adapters/nuclei
+      - name: Run authorization conformance scenarios
+        if: ${{ hashFiles('adapters/nuclei/Dockerfile', 'adapters/nuclei/conformance.yml') != '' }}
+        run: |
+          scripts/adapter-conformance.sh --adapter nuclei --scenario no-token --expect-refusal --mode reporting-only
+          scripts/adapter-conformance.sh --adapter nuclei --scenario out-of-scope-target --expect-refusal --mode reporting-only
+          scripts/adapter-conformance.sh --adapter nuclei --scenario in-scope --mode reporting-only
