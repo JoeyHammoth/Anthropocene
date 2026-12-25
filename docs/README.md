@@ -10,6 +10,7 @@
   identity, and Kubernetes connectors.
 - **[Planning](planning/00-personas.md)** — personas, requirements (FR/NFR), user stories,
   and how they map onto GitHub Issues/Projects.
+- **[Wiki source](wiki/)** — the navigation pages mirrored to the GitHub wiki.
 
 This folder is the source of truth and renders both on GitHub directly and
 at https://anthropocene.dev/docs via `.github/workflows/docs-pages.yml`.
