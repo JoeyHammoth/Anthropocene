@@ -22,6 +22,11 @@ A user story issue therefore looks like: `type:user-story`,
 mechanical to derive from the story's own header in
 `02-user-stories.md`.
 
+When a story names more than one phase (or says "N onward"), use its
+earliest phase as the single `phase:*` label and Project field value.
+Keep the full phase span in the issue body; the board's Phase field is a
+single-select.
+
 ## Issue template
 
 [`user_story.yml`](../../.github/ISSUE_TEMPLATE/user_story.yml) captures
