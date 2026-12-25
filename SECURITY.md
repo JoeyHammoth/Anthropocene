@@ -24,15 +24,9 @@ Use **[GitHub Security Advisories](../../security/advisories/new)**
 This creates a private draft advisory visible only to maintainers until
 a fix is ready.
 
-If you cannot use GitHub Security Advisories, email
-**security@anthropocene.dev** (set this up as a private alias before
-launch) with:
-
-- A description of the vulnerability and its impact.
-- Steps to reproduce, ideally against a local/disposable target — never
-  against a real target you don't control, even to demonstrate the bug.
-- Affected version(s) and, if known, the affected component (core
-  orchestrator, a specific adapter, the SDK, the MCP server).
+If you cannot access the private reporting form, contact a repository
+maintainer privately before sharing vulnerability details. Do not post
+the report in a public issue or discussion.
 
 We will acknowledge reports within **3 business days** and aim to
 provide an initial assessment within **10 business days**. We follow

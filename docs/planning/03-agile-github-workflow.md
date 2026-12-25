@@ -53,13 +53,17 @@ other.
 ## Automation
 
 [`.github/workflows/project-automation.yml`](../../.github/workflows/project-automation.yml)
-does two things on every issue open/label change:
+handles issue and pull request open, label, and lifecycle events:
 
-1. Adds the issue to the org Project (`actions/add-to-project`).
+1. Adds issues and pull requests to the linked user Project through the
+   Projects v2 GraphQL API.
 2. Sets the Project's `Priority`, `Phase`, and `Persona` fields from the
-   issue's `moscow:*`, `phase:*`, and `persona:*` labels, via `gh project
-   item-edit` — so the board reflects labels automatically rather than
-   requiring someone to set both.
+   issue's `moscow:*`, `phase:*`, and `persona:*` labels; issue and pull
+   request lifecycle events update `Status`.
+
+The workflow uses the repository Actions secret `PROJECTS_TOKEN`, which
+must have Projects write access. Do not put the token in workflow files,
+issue content, or commits.
 
 ## Definition of Ready / Definition of Done
 
