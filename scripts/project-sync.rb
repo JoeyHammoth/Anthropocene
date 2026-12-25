@@ -36,9 +36,9 @@ item_id = graphql(
 ).dig("addProjectV2ItemById", "item", "id")
 abort "GitHub did not return the project item ID" unless item_id
 
-fields = project.fetch("fields").fetch("nodes").filter_map do |field|
-  [field.fetch("name"), field] if field["name"]
-end.to_h
+fields = project.fetch("fields").fetch("nodes").each_with_object({}) do |field, result|
+  result[field.fetch("name")] = field if field["name"]
+end
 label_fields = {
   "Priority" => ["moscow:", { "must" => "Must", "should" => "Should", "could" => "Could", "wont" => "Won't" }],
   "Phase" => ["phase:", nil],
