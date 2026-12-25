@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://anthropocene.dev/schemas/finding.schema.json",
+  "$id": "https://joeyhammoth.github.io/Anthropocene/docs/architecture/schemas/finding.schema.json",
   "title": "Anthropocene Finding",
   "type": "object",
   "required": [
