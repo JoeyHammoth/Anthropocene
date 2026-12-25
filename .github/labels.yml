@@ -1,3 +1,5 @@
+# Source of truth for repository labels; scripts/sync-labels.rb applies
+# these definitions and the label-sync workflow keeps GitHub in sync.
 - name: type:user-story
   color: "1D76DB"
   description: "A user story from docs/planning/02-user-stories.md"
