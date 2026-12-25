@@ -13,4 +13,5 @@
 - **[Wiki source](wiki/)** — the navigation pages mirrored to the GitHub wiki.
 
 This folder is the source of truth and renders both on GitHub directly and
-at https://anthropocene.dev/docs via `.github/workflows/docs-pages.yml`.
+at https://joeyhammoth.github.io/Anthropocene/docs via
+`.github/workflows/docs-pages.yml`.
