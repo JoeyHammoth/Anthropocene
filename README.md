@@ -2,10 +2,10 @@
 
 **A closed-loop, open-source platform that turns agentic pentesting systems into a defensive weapon against themselves.**
 
-[![CI](https://img.shields.io/badge/CI-passing-brightgreen)](.github/workflows/ci.yml)
-[![CodeQL](https://img.shields.io/badge/CodeQL-enabled-blue)](.github/workflows/codeql.yml)
+[![CI](https://github.com/JoeyHammoth/Anthropocene/actions/workflows/ci.yml/badge.svg)](https://github.com/JoeyHammoth/Anthropocene/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/JoeyHammoth/Anthropocene/actions/workflows/codeql.yml/badge.svg)](https://github.com/JoeyHammoth/Anthropocene/actions/workflows/codeql.yml)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
-[![Docs](https://img.shields.io/badge/docs-anthropocene.dev-informational)](https://anthropocene.dev)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-informational)](https://joeyhammoth.github.io/Anthropocene/)
 
 ## Why this exists
 
@@ -81,7 +81,7 @@ Anthropocene is in **Phase 0 (Foundations)** — see [`docs/roadmap/ROADMAP.md`]
 - [Integrations](docs/integrations/00-overview.md) — AWS, Azure, GCP, GitHub, SIEM/ticketing, identity, Kubernetes
 - [Use cases](docs/use-cases/) — including hard, cloud-provider-specific worked examples
 - [Planning](docs/planning/00-personas.md) — personas, requirements, user stories, and GitHub Issues/Projects workflow
-- Full docs site: **https://anthropocene.dev** (built from `site/` and `docs/`)
+- Full docs site: **https://joeyhammoth.github.io/Anthropocene/** (built from `site/` and `docs/`)
 
 ## Responsible use
 

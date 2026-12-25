@@ -1,0 +1,42 @@
+name: Adapter proposal
+description: Propose a new security-tool adapter for Anthropocene.
+title: "Adapter proposal: "
+labels:
+  - type:adapter
+  - phase:1
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool and upstream project
+      placeholder: Tool name and canonical URL
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Defensive use case
+      description: Explain who needs this adapter and what authorized workflow it enables.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Authorization and containment
+      description: Describe scope enforcement, sandboxing, network access, and reporting-only behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Known risks and abuse history
+      description: Include published indicators or abuse reports and how the adapter will contain them.
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Conformance and test plan
+      description: Cover no-token, out-of-scope, and in-scope scenarios against a disposable local target.
+    validations:
+      required: true

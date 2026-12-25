@@ -44,7 +44,7 @@ tooling, so a few things work differently than a typical repo.
 ## Development setup
 
 ```bash
-git clone https://github.com/<org>/anthropocene.git
+git clone https://github.com/JoeyHammoth/Anthropocene.git
 cd anthropocene
 # Language-specific setup will land with Phase 1 (see docs/roadmap/phase-1-mvp.md).
 # This section will be filled in with real commands once the orchestrator
@@ -54,8 +54,8 @@ cd anthropocene
 ## Commit and PR conventions
 
 - Use [Conventional Commits](https://www.conventionalcommits.org/)
-  (`feat:`, `fix:`, `docs:`, `adapter:`, `security:`, etc.) — this drives
-  the changelog and release automation in `.github/workflows/release.yml`.
+  (`feat:`, `fix:`, `docs:`, `adapter:`, `security:`, etc.) to keep the
+  history and changelog readable.
 - One logical change per PR. Large design changes should be a
   Discussion or an RFC-style doc in `docs/architecture/` before a PR
   implementing them.

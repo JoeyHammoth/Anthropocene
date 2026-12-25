@@ -1,0 +1,63 @@
+name: User story
+description: Propose or track a user story from the project plan.
+title: "US-NNN: "
+labels:
+  - type:user-story
+body:
+  - type: input
+    id: persona
+    attributes:
+      label: Persona
+      description: Persona ID from docs/planning/00-personas.md.
+      placeholder: PERSONA-SEC-ENGINEER
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      description: "As a [persona], I want [capability], so that [benefit]."
+    validations:
+      required: true
+  - type: dropdown
+    id: moscow
+    attributes:
+      label: MoSCoW priority
+      options:
+        - Must
+        - Should
+        - Could
+        - Won't
+    validations:
+      required: true
+  - type: input
+    id: requirements
+    attributes:
+      label: Linked requirements
+      description: Requirement IDs from docs/planning/01-requirements.md.
+      placeholder: FR-AUTH-001, NFR-SEC-001
+    validations:
+      required: true
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Roadmap phase
+      options:
+        - "0"
+        - "1"
+        - "2"
+        - "3"
+        - "4"
+        - "5"
+        - "6"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Write verifiable outcomes; do not use TBD.
+      placeholder: |
+        - [ ] ...
+    validations:
+      required: true

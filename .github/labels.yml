@@ -1,0 +1,66 @@
+- name: type:user-story
+  color: "1D76DB"
+  description: "A user story from docs/planning/02-user-stories.md"
+- name: type:requirement
+  color: "5319E7"
+  description: "A functional or non-functional requirement"
+- name: type:bug
+  color: "D73A4A"
+  description: "Something is not working as intended"
+- name: type:adapter
+  color: "0052CC"
+  description: "Adapter proposal or implementation"
+- name: type:docs
+  color: "0075CA"
+  description: "Documentation improvement"
+- name: type:chore
+  color: "EDEDED"
+  description: "Maintenance or repository infrastructure"
+- name: moscow:must
+  color: "B60205"
+  description: "Must have for the planned release or phase"
+- name: moscow:should
+  color: "D93F0B"
+  description: "Should have when capacity allows"
+- name: moscow:could
+  color: "FBCA04"
+  description: "Could have if capacity allows"
+- name: moscow:wont
+  color: "C5DEF5"
+  description: "Explicitly out of scope for this cycle"
+- name: persona:soc-analyst
+  color: "006B75"
+  description: "Security Operations Analyst"
+- name: persona:sec-engineer
+  color: "0E8A16"
+  description: "Security/Platform Engineer"
+- name: persona:eng-lead
+  color: "1D76DB"
+  description: "Engineering / DevOps Lead"
+- name: persona:oss-maintainer
+  color: "5319E7"
+  description: "Open-Source Contributor / Adapter Author"
+- name: persona:ciso
+  color: "BFD4F2"
+  description: "CISO / Compliance Officer"
+- name: phase:0
+  color: "006B75"
+  description: "Phase 0 — Foundations"
+- name: phase:1
+  color: "0E8A16"
+  description: "Phase 1 — MVP"
+- name: phase:2
+  color: "1D76DB"
+  description: "Phase 2 — Emulation integration"
+- name: phase:3
+  color: "5319E7"
+  description: "Phase 3 — Agentic adapters"
+- name: phase:4
+  color: "D93F0B"
+  description: "Phase 4 — Remediation"
+- name: phase:5
+  color: "FBCA04"
+  description: "Phase 5 — Threat intelligence and detection"
+- name: phase:6
+  color: "BFD4F2"
+  description: "Phase 6 — Enterprise scale"

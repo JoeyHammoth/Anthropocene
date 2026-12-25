@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/JoeyHammoth/Anthropocene/security/advisories/new
+    about: Do not report security vulnerabilities in a public issue.
+  - name: Discuss roadmap changes
+    url: https://github.com/JoeyHammoth/Anthropocene/discussions
+    about: Propose significant roadmap changes through a Discussion first.
