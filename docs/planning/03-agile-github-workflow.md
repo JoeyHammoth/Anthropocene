@@ -69,10 +69,11 @@ handles issue and pull request open, label, and lifecycle events:
 The workflow uses the repository Actions secret `PROJECTS_TOKEN`, which
 must have Projects write access. Do not put the token in workflow files,
 issue content, or commits.
-For safety, automated PR synchronization runs only for branches in this
-repository; pull requests from forks must be added to the project
-manually because GitHub does not provide repository Actions secrets to
-fork-originated `pull_request` workflows.
+For safety, automated PR synchronization runs only for human-authored
+branches in this repository. Pull requests from forks and Dependabot are
+skipped because GitHub does not provide repository Actions secrets to
+those workflows; add them to the project and update their custom fields
+manually.
 
 ## Definition of Ready / Definition of Done
 
