@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Anthropocene — Fight agentic attackers with agentic defense</title>
+<meta name="claude:search" content="Anthropocene project landing page: an open-source platform that orchestrates pentesting tools and agentic security frameworks defensively, with an authorization layer, remediation loop, and detection engineering. Shows a closed-loop attack-simulation diagram, architecture layers, CLI/SDK/MCP usage tabs, cloud/GitHub/SIEM integrations, hard worked-example demos, and personas/requirements planning docs for security teams and open-source contributors.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Anthropocene orchestrates pentesting systems — scanners, ATT&CK emulation, and agentic frameworks — as a closed, authorized loop: simulate, detect, remediate, verify.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    --bg: #F2F4F7;
+    --surface: #FFFFFF;
+    --surface-2: #E7ECF1;
+    --border: #D7DEE6;
+    --text: #141A22;
+    --text-muted: #4B5663;
+    --accent: #A85F22;
+    --accent-ink: #FFFFFF;
+    --steel: #2E6A8E;
+    --rust: #8C3B30;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0F141B;
+      --surface: #171F29;
+      --surface-2: #1F2A37;
+      --border: #2A3744;
+      --text: #EAF0F6;
+      --text-muted: #8D9BAC;
+      --accent: #D98A3D;
+      --accent-ink: #171107;
+      --steel: #5AA0CC;
+      --rust: #C25C4D;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0F141B;
+    --surface: #171F29;
+    --surface-2: #1F2A37;
+    --border: #2A3744;
+    --text: #EAF0F6;
+    --text-muted: #8D9BAC;
+    --accent: #D98A3D;
+    --accent-ink: #171107;
+    --steel: #5AA0CC;
+    --rust: #C25C4D;
+  }
+  html, body { height: 100%; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Inter", system-ui, sans-serif; line-height: 1.55;
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+  }
+  h1, h2, h3 { font-family: "Space Grotesk", system-ui, sans-serif; font-weight: 600; line-height: 1.15; margin: 0; }
+  a { color: var(--steel); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  code, pre, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+  nav.topbar { border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--bg); z-index: 5; }
+  nav.topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.15rem; }
+  .brand .mark { width: 22px; height: 22px; }
+  .navlinks { display: flex; gap: 22px; font-size: 0.95rem; }
+  .navlinks a { color: var(--text-muted); text-decoration: none; }
+  .navlinks a:hover { color: var(--text); }
+
+  header.hero { padding: 72px 0 56px; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+  .hero h1 { font-size: clamp(2.1rem, 4vw, 3.1rem); max-width: 16ch; }
+  .hero p.lead { font-size: 1.15rem; color: var(--text-muted); max-width: 46ch; margin-top: 20px; }
+  .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 6px; font-weight: 600; font-size: 0.95rem; text-decoration: none; border: 1px solid transparent; }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); }
+  .btn.ghost { border-color: var(--border); color: var(--text); }
+
+  .loop-diagram { width: 100%; height: auto; }
+  .node-label { font-family: "Space Grotesk", sans-serif; font-size: 13px; font-weight: 600; fill: var(--text); }
+  .node-sub { font-size: 10.5px; fill: var(--text-muted); font-family: "Inter", sans-serif; }
+
+  section { padding: 56px 0; border-top: 1px solid var(--border); }
+  section h2 { font-size: 1.6rem; max-width: 24ch; }
+  section p.section-lead { color: var(--text-muted); max-width: 62ch; margin-top: 14px; }
+
+  .pullquotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 32px; }
+  @media (max-width: 860px) { .pullquotes { grid-template-columns: 1fr; } }
+  .pq { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; }
+  .pq .num { font-family: "Space Grotesk", sans-serif; font-size: 1.5rem; font-weight: 700; }
+  .pq .cap { color: var(--text-muted); font-size: 0.92rem; margin-top: 4px; }
+
+  ol.steps { list-style: none; margin: 36px 0 0; padding: 0; max-width: 70ch; border-left: 2px solid var(--border); }
+  ol.steps li { position: relative; padding: 2px 0 26px 28px; }
+  ol.steps li::before {
+    content: attr(data-n); position: absolute; left: -15px; top: 0;
+    width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; font-family: "Space Grotesk", sans-serif;
+  }
+  ol.steps li strong { display: block; margin-bottom: 4px; }
+  ol.steps li span { color: var(--text-muted); font-size: 0.95rem; }
+
+  .layers { display: flex; flex-direction: column; gap: 10px; margin-top: 32px; max-width: 72ch; }
+  .layer { border: 1px solid var(--border); border-radius: 6px; padding: 14px 18px; background: var(--surface); }
+  .layer b { font-family: "Space Grotesk", sans-serif; }
+  .layer span { display: block; color: var(--text-muted); font-size: 0.92rem; margin-top: 3px; }
+  .layer.hi { border-left: 3px solid var(--rust); }
+  .layer.lo { border-left: 3px solid var(--steel); }
+
+  .tabs { display: flex; gap: 4px; margin-top: 28px; border-bottom: 1px solid var(--border); }
+  .tabs button { font: inherit; font-weight: 600; font-size: 0.9rem; background: none; border: none; padding: 10px 16px; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; }
+  .tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+  .tabpanel { display: none; }
+  .tabpanel.active { display: block; }
+  .codeblock { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-top: 16px; overflow-x: auto; font-size: 0.86rem; }
+  .codeblock pre { margin: 0; white-space: pre; }
+
+  .usecases { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; margin-top: 32px; }
+  @media (max-width: 860px) { .usecases { grid-template-columns: 1fr; } }
+  .usecase { border-top: 1px solid var(--border); padding-top: 16px; }
+  .usecase h3 { font-size: 1.05rem; }
+  .usecase p { color: var(--text-muted); font-size: 0.95rem; margin-top: 8px; }
+
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .badge { border: 1px solid var(--border); background: var(--surface); border-radius: 20px; padding: 8px 16px; font-size: 0.86rem; font-weight: 600; color: var(--text-muted); }
+  .badge b { color: var(--text); font-weight: 600; }
+  .demo-list { display: flex; flex-direction: column; gap: 0; margin-top: 30px; max-width: 78ch; }
+  .demo { display: grid; grid-template-columns: 30px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--border); }
+  .demo:last-child { border-bottom: 1px solid var(--border); }
+  .demo .tag { font-family: "Space Grotesk", sans-serif; font-weight: 700; color: var(--accent); font-size: 0.8rem; }
+  .demo h3 { font-size: 1rem; }
+  .demo p { color: var(--text-muted); font-size: 0.92rem; margin: 6px 0 0; }
+  .demo a { font-size: 0.86rem; display: inline-block; margin-top: 8px; }
+
+  .governance { border: 1px solid var(--accent); border-radius: 8px; padding: 26px 28px; margin-top: 10px; background: var(--surface); }
+  .governance h2 { font-size: 1.2rem; }
+  .governance ul { margin: 14px 0 0; padding-left: 20px; color: var(--text-muted); }
+  .governance li { margin-bottom: 6px; }
+
+  footer { border-top: 1px solid var(--border); padding: 40px 0; }
+  .foot-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; font-size: 0.9rem; }
+  @media (max-width: 700px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+  .foot-grid h4 { font-family: "Space Grotesk", sans-serif; font-size: 0.85rem; margin-bottom: 10px; }
+  .foot-grid a { display: block; color: var(--text-muted); text-decoration: none; margin-bottom: 7px; }
+  .foot-grid a:hover { color: var(--text); }
+  .fineprint { color: var(--text-muted); font-size: 0.82rem; margin-top: 30px; max-width: 70ch; }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 24 24" fill="none"><path d="M12 2 4 5v6c0 5.2 3.4 9.4 8 11 4.6-1.6 8-5.8 8-11V5l-8-3Z" stroke="var(--accent)" stroke-width="1.6"/></svg>
+      Anthropocene
+    </div>
+    <div class="navlinks">
+      <a href="docs/architecture/00-overview.html">Architecture</a>
+      <a href="#integrations">Integrations</a>
+      <a href="#demos">Demos</a>
+      <a href="docs/roadmap/ROADMAP.html">Roadmap</a>
+      <a href="docs/guides/quickstart.html">Docs</a>
+      <a href="https://github.com/anthropocene/anthropocene">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Fight agentic attackers with agentic defense.</h1>
+      <p class="lead">Anthropocene orchestrates pentesting systems — scanners, ATT&amp;CK emulation, and sandboxed agentic frameworks — into one authorized, closed loop: simulate, detect, remediate, verify. Open source, built so unauthorized use is harder, not easier.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/anthropocene/anthropocene">View on GitHub</a>
+        <a class="btn ghost" href="docs/guides/quickstart.html">Read the quickstart</a>
+      </div>
+    </div>
+    <svg class="loop-diagram" viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Closed loop diagram: Simulate, Detect, Remediate, Verify">
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="var(--text-muted)"/>
+        </marker>
+      </defs>
+      <circle cx="180" cy="160" r="108" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 5"/>
+      <path d="M 180 52 A 108 108 0 0 1 288 160" fill="none" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#arrow)"/>
+      <path d="M 288 160 A 108 108 0 0 1 180 268" fill="none" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#arrow)"/>
+      <path d="M 180 268 A 108 108 0 0 1 72 160" fill="none" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#arrow)"/>
+      <path d="M 72 160 A 108 108 0 0 1 180 52" fill="none" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+      <circle cx="180" cy="52" r="34" fill="var(--rust)" opacity="0.15"/>
+      <circle cx="180" cy="52" r="34" fill="none" stroke="var(--rust)" stroke-width="1.6"/>
+      <text x="180" y="49" text-anchor="middle" class="node-label">Simulate</text>
+      <text x="180" y="63" text-anchor="middle" class="node-sub">pentest adapters</text>
+
+      <circle cx="288" cy="160" r="34" fill="var(--steel)" opacity="0.15"/>
+      <circle cx="288" cy="160" r="34" fill="none" stroke="var(--steel)" stroke-width="1.6"/>
+      <text x="288" y="157" text-anchor="middle" class="node-label">Detect</text>
+      <text x="288" y="171" text-anchor="middle" class="node-sub">Sigma / SIEM</text>
+
+      <circle cx="180" cy="268" r="34" fill="var(--steel)" opacity="0.15"/>
+      <circle cx="180" cy="268" r="34" fill="none" stroke="var(--steel)" stroke-width="1.6"/>
+      <text x="180" y="265" text-anchor="middle" class="node-label">Remediate</text>
+      <text x="180" y="279" text-anchor="middle" class="node-sub">patch + PR</text>
+
+      <circle cx="72" cy="160" r="34" fill="var(--steel)" opacity="0.15"/>
+      <circle cx="72" cy="160" r="34" fill="none" stroke="var(--steel)" stroke-width="1.6"/>
+      <text x="72" y="157" text-anchor="middle" class="node-label">Verify</text>
+      <text x="72" y="171" text-anchor="middle" class="node-sub">re-test PoV</text>
+    </svg>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Agentic attackers are already here.</h2>
+    <p class="section-lead">Since mid-2026, agencies and threat-intel teams have documented criminal and state-linked groups running autonomous, multi-agent pentesting frameworks against real organizations — at machine speed, largely without a human in the loop. Defenders need the same class of tooling, aimed at themselves first.</p>
+    <div class="pullquotes">
+      <div class="pq"><div class="num">5</div><div class="cap">agentic offensive frameworks named in a joint CISA / Canadian Cyber Centre advisory, November 2026.</div></div>
+      <div class="pq"><div class="num">2–25s</div><div class="cap">the burst interval researchers measured these frameworks acting in — far faster than a human operator.</div></div>
+      <div class="pq"><div class="num">0</div><div class="cap">of the publicly documented frameworks that check authorization in code before acting.</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How a run moves through the loop</h2>
+    <p class="section-lead">Every engagement follows the same path, whether it's a quick CI scan or a continuous agentic pentest.</p>
+    <ol class="steps">
+      <li data-n="1"><strong>Authorize</strong><span>A signed scope token defines targets, adapters, mode, and budget. Nothing runs without one.</span></li>
+      <li data-n="2"><strong>Orchestrate</strong><span>One or more adapters run inside sandboxes, scheduled against a shared asset graph with an enforced resource/LLM budget.</span></li>
+      <li data-n="3"><strong>Normalize</strong><span>Every finding lands in one schema (SARIF/OCSF), deduplicated across tools.</span></li>
+      <li data-n="4"><strong>Remediate</strong><span>Confirmed findings get a validated patch proposal — applied, rebuilt, re-tested against the proof-of-vulnerability — opened as a human-reviewed PR. Nothing auto-merges.</span></li>
+      <li data-n="5"><strong>Detect</strong><span>Every finding also produces a Sigma rule or canary, so the technique is caught even before it's patched.</span></li>
+      <li data-n="6"><strong>Re-verify</strong><span>On merge, the originating adapter re-runs to confirm the fix actually holds.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Five layers, in order of trust</h2>
+    <p class="section-lead">The riskiest layer — running an actual agentic pentesting framework — ships last, once authorization and containment are proven on lower-risk adapters.</p>
+    <div class="layers">
+      <div class="layer hi"><b>1. Authorization</b><span>Signed scope tokens, checked on every adapter action, with an immediate kill switch.</span></div>
+      <div class="layer lo"><b>2. Adapters</b><span>Sandboxed wrappers — Nuclei, ZAP, Caldera, and (opt-in, hardened) agentic frameworks — behind one interface.</span></div>
+      <div class="layer lo"><b>3. Shared state</b><span>An asset graph plus a per-engagement exploration graph, so tools build on each other's findings.</span></div>
+      <div class="layer lo"><b>4. Remediation</b><span>Patch generation, validated against the original proof-of-vulnerability, human-reviewed.</span></div>
+      <div class="layer lo"><b>5. Detection engineering</b><span>Sigma rules from your own findings, plus behavioral fingerprints for known agentic attack frameworks.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Three ways in</h2>
+    <p class="section-lead">The same orchestrator, reached however fits your workflow.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="cli">CLI</button>
+      <button role="tab" aria-selected="false" data-tab="sdk">SDK</button>
+      <button role="tab" aria-selected="false" data-tab="mcp">MCP</button>
+    </div>
+    <div class="tabpanel active" data-panel="cli">
+      <div class="codeblock"><pre>anthropocene scope create --target 127.0.0.1 --adapters nuclei --mode reporting-only --expires-in 2h --out engagement.token.json
+anthropocene scan run --adapter nuclei --token engagement.token.json
+anthropocene findings list --token engagement.token.json</pre></div>
+    </div>
+    <div class="tabpanel" data-panel="sdk">
+      <div class="codeblock"><pre>import { Anthropocene } from "@anthropocene/sdk";
+
+const client = new Anthropocene({ tokenPath: "./engagement.token.json" });
+const findings = await client.scan.run({ adapter: "nuclei" });
+console.log(findings.filter(f =&gt; f.severity === "critical"));</pre></div>
+    </div>
+    <div class="tabpanel" data-panel="mcp">
+      <div class="codeblock"><pre>{
+  "mcpServers": {
+    "anthropocene": {
+      "command": "npx",
+      "args": ["-y", "@anthropocene/mcp-server"],
+      "env": { "ANTHROPOCENE_TOKEN_PATH": "/path/to/engagement.token.json" }
+    }
+  }
+}</pre></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Where it fits</h2>
+    <div class="usecases">
+      <div class="usecase"><h3>Gate every pull request</h3><p>Scope a token to one repository, run a static/dependency adapter on every PR, fail the check on new critical findings.</p></div>
+      <div class="usecase"><h3>Scheduled infrastructure audits</h3><p>A weekly token covering staging, running deeper scans than a per-PR check can afford.</p></div>
+      <div class="usecase"><h3>Continuous purple teaming</h3><p>A standing, auto-renewed scope running adapters on a rolling schedule, closing the loop from finding to fix to detection.</p></div>
+      <div class="usecase"><h3>Deception as early warning</h3><p>Honeypot adapters that treat any interaction as a confirmed, maximum-confidence finding — tuned specifically to known agentic-attacker behavior.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="integrations">
+  <div class="wrap">
+    <h2>Plugs into what you already run</h2>
+    <p class="section-lead">Findings and asset inventory move in and out of the posture tools your team already watches — Anthropocene isn't another dashboard to check.</p>
+    <div class="badges">
+      <span class="badge"><b>AWS</b> Security Hub · Organizations · Cloud Control</span>
+      <span class="badge"><b>Azure</b> Resource Graph · Defender for Cloud · Sentinel</span>
+      <span class="badge"><b>Google Cloud</b> Security Command Center · Asset Inventory</span>
+      <span class="badge"><b>GitHub</b> Advanced Security · Dependabot · Projects</span>
+      <span class="badge"><b>SIEM</b> Splunk · Elastic</span>
+      <span class="badge"><b>Ticketing / chat</b> Jira · Slack · PagerDuty</span>
+      <span class="badge"><b>Identity</b> Entra ID · Okta · OIDC</span>
+    </div>
+  </div>
+</section>
+
+<section id="demos">
+  <div class="wrap">
+    <h2>Hard examples, not hello-world</h2>
+    <p class="section-lead">Four worked scenarios that show the design decisions under load — scope expressed as policy, detections synced live, and an authorization-layer gap closed in practice.</p>
+    <div class="demo-list">
+      <div class="demo"><span class="tag">AWS</span><div><h3>Continuous scanning across a 40-account Organization</h3><p>Scope expressed as an asset-graph tag, not a hand-maintained list — results land back in the SOC's existing Security Hub view.</p><a href="docs/use-cases/aws-multi-account-continuous-scanning.html">Read the walkthrough →</a></div></div>
+      <div class="demo"><span class="tag">Azure</span><div><h3>From ATT&amp;CK emulation to a live Sentinel rule</h3><p>A quarterly purple-team exercise that leaves behind a working detection, with a before/after coverage number.</p><a href="docs/use-cases/azure-sentinel-detection-sync.html">Read the walkthrough →</a></div></div>
+      <div class="demo"><span class="tag">GCP</span><div><h3>Label-scoped engagement that can't drift into prod</h3><p>A token resolved against Cloud Asset Inventory at signing time — relabeling a resource mid-engagement changes nothing already running.</p><a href="docs/use-cases/gcp-asset-scoped-engagement.html">Read the walkthrough →</a></div></div>
+      <div class="demo"><span class="tag">GitHub</span><div><h3>Org-wide protection, zero per-repo setup</h3><p>200+ repositories covered from one install, with new repos in scope automatically and no PR spam against existing Dependabot findings.</p><a href="docs/use-cases/github-org-wide-protection.html">Read the walkthrough →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="governance">
+      <h2>Built so misuse is harder, not easier</h2>
+      <p class="section-lead" style="margin-top:8px">Anthropocene orchestrates tools that can take real action against real systems.</p>
+      <ul>
+        <li>No adapter runs against a non-local target without a signed authorization token.</li>
+        <li>Every adapter ships in reporting-only mode by default.</li>
+        <li>Every run is logged immutably and exportable for audit.</li>
+        <li>Licensed AGPL-3.0 — see the project's Acceptable Use Policy for what this project will not support.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Project</h4>
+        <a href="docs/architecture/00-overview.html">Architecture</a>
+        <a href="docs/roadmap/ROADMAP.html">Roadmap</a>
+        <a href="https://github.com/anthropocene/anthropocene">GitHub</a>
+      </div>
+      <div>
+        <h4>Docs</h4>
+        <a href="docs/guides/quickstart.html">Quickstart</a>
+        <a href="docs/guides/writing-an-adapter.html">Writing an adapter</a>
+        <a href="docs/guides/mcp-server.html">MCP server</a>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <a href="SECURITY.html">Security policy</a>
+        <a href="ACCEPTABLE_USE_POLICY.html">Acceptable use</a>
+        <a href="GOVERNANCE.html">Governance</a>
+      </div>
+      <div>
+        <h4>Community</h4>
+        <a href="CONTRIBUTING.html">Contributing</a>
+        <a href="CODE_OF_CONDUCT.html">Code of conduct</a>
+        <a href="docs/planning/00-personas.html">Personas &amp; requirements</a>
+        <a href="docs/planning/03-agile-github-workflow.html">Agile &amp; GitHub workflow</a>
+      </div>
+    </div>
+    <p class="fineprint">Anthropocene is pre-release software (see the roadmap). It is licensed AGPL-3.0 and governed by an Acceptable Use Policy: it must only be used against systems you own or are explicitly authorized to test.</p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.tabs button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
+      document.querySelectorAll('.tabpanel').forEach(function (p) { p.classList.remove('active'); });
+      btn.setAttribute('aria-selected', 'true');
+      document.querySelector('.tabpanel[data-panel="' + btn.dataset.tab + '"]').classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

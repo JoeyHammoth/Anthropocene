@@ -1,0 +1,21 @@
+name: Anthropocene PR gate
+on: [pull_request]
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: npm install -g @anthropocene/cli
+      - run: |
+          anthropocene scan run \
+            --adapter nuclei \
+            --token "${{ secrets.ANTHROPOCENE_REPO_TOKEN }}" \
+            --output sarif > findings.sarif
+      - uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: findings.sarif
+      - name: Fail on new critical/high findings
+        run: anthropocene findings check --fail-on critical,high --baseline main

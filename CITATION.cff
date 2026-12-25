@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use Anthropocene in research, please cite it as below."
+title: "Anthropocene: A Closed-Loop Orchestration Platform for Agentic Purple Teaming"
+type: software
+authors:
+  - name: "The Anthropocene Authors"
+repository-code: "https://github.com/<org>/anthropocene"
+url: "https://anthropocene.dev"
+license: AGPL-3.0
+date-released: 2026-12-24

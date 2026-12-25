@@ -1,0 +1,19 @@
+name: Anthropocene scheduled audit
+on:
+  schedule:
+    - cron: "0 6 * * 1"  # Mondays, 06:00 UTC
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: npm install -g @anthropocene/cli
+      - run: |
+          anthropocene scan run --adapter nuclei --token "${{ secrets.ANTHROPOCENE_STAGING_TOKEN }}" --output ocsf > nuclei.ocsf.json
+          anthropocene scan run --adapter zap --token "${{ secrets.ANTHROPOCENE_STAGING_TOKEN }}" --output ocsf > zap.ocsf.json
+      - name: Export to ticketing system
+        run: |
+          cat nuclei.ocsf.json zap.ocsf.json | anthropocene findings import-to --sink your-ticketing-importer

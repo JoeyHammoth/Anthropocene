@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://anthropocene.dev/schemas/finding.schema.json",
+  "title": "Anthropocene Finding",
+  "type": "object",
+  "required": [
+    "finding_id",
+    "engagement_token_id",
+    "adapter",
+    "asset_ref",
+    "title",
+    "severity",
+    "status",
+    "discovered_at",
+    "format_version"
+  ],
+  "properties": {
+    "finding_id": { "type": "string", "format": "uuid" },
+    "engagement_token_id": { "type": "string", "format": "uuid" },
+    "adapter": { "type": "string" },
+    "asset_ref": { "type": "string" },
+    "title": { "type": "string", "maxLength": 300 },
+    "description": { "type": "string" },
+    "severity": {
+      "type": "string",
+      "enum": ["critical", "high", "medium", "low", "info"]
+    },
+    "cvss": { "type": "string" },
+    "attack_technique": {
+      "type": "string",
+      "pattern": "^T[0-9]{4}(\\.[0-9]{3})?$",
+      "description": "MITRE ATT&CK technique or sub-technique ID"
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "proof_of_vulnerability": { "type": "string" },
+        "reproduction_steps": { "type": "string" }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "unconfirmed",
+        "confirmed",
+        "false_positive",
+        "remediated",
+        "accepted_risk"
+      ]
+    },
+    "discovered_at": { "type": "string", "format": "date-time" },
+    "format_version": { "type": "string", "const": "anthropocene-finding-v1" }
+  }
+}
